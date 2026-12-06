@@ -22,7 +22,7 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://dharunvignesh.vercel.app";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://dharun-s-portfolio-beta.vercel.app";
 
 export const viewport: Viewport = {
   themeColor: "#080D19",
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     template: "%s | Dharun Vignesh P S",
   },
   description:
-    "Personal portfolio of Dharun Vignesh P S — B.E. Computer Science and Engineering (AI & ML) student at Dr. Mahalingam College of Engineering and Technology (Class of 2028), aspiring Machine Learning Engineer, Software Developer, and Space Technology enthusiast.",
+    "Personal portfolio of Dharun Vignesh P S — B.E. Computer Science and Engineering (AI & ML) student at Dr. Mahalingam College of Engineering and Technology (Expected graduation: 2029), aspiring Machine Learning Engineer, Software Developer, and Space Technology enthusiast.",
   keywords: [
     "Dharun Vignesh P S",
     "Dharun Vignesh",
@@ -45,6 +45,7 @@ export const metadata: Metadata = {
     "Aspiring Machine Learning Engineer",
     "Software Engineer Portfolio",
     "Dr. Mahalingam College of Engineering and Technology",
+    "Expected graduation 2029",
     "GATE 2028",
     "Space Technology",
     "Python FastAPI Flask Next.js",

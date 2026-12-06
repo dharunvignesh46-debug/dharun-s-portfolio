@@ -218,6 +218,19 @@ export async function POST(request: Request) {
     });
   }
 
+  // Vercel/serverless filesystems are ephemeral. Do not claim a production
+  // message was delivered when no email or webhook provider is configured.
+  if (process.env.NODE_ENV === "production") {
+    return NextResponse.json(
+      {
+        ok: false,
+        error:
+          "The contact form is not connected to email delivery yet. Please email dharunvignesh46@gmail.com directly.",
+      },
+      { status: 503 }
+    );
+  }
+
   const savedLocally = await saveLocalSubmission({
     id,
     name: cleaned.name,

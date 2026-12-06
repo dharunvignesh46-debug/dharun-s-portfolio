@@ -9,7 +9,7 @@ export interface ProjectItem {
   category: "AI & ML" | "Web & AI" | "Data Science";
   image: string;
   imageAlt: string;
-  githubUrl: string;
+  githubUrl: string | null;
   liveDemoNote: string;
   architectureHighlights: string[];
 }
@@ -71,7 +71,7 @@ export const PROFILE = {
     fullDegree:
       "Bachelor of Engineering — Computer Science and Engineering (Artificial Intelligence & Machine Learning)",
     currentYear: "Second Year",
-    expectedGraduation: "2028",
+    expectedGraduation: "2029",
   },
   identities: [
     "Aspiring Machine Learning Engineer",
@@ -162,12 +162,12 @@ export const ACADEMIC_TIMELINE = [
     ],
   },
   {
-    period: "Year 4 • Target 2028",
+    period: "Year 4 • Graduation 2029",
     status: "Target Milestone",
-    title: "GATE 2028 & B.E. Graduation",
+    title: "GATE 2028 & B.E. Graduation 2029",
     highlights: [
       "Appearing for GATE 2028 (preparation target across all core Computer Science subjects).",
-      "Expected B.E. CSE (AI & ML) graduation in 2028 and pursuing ML / Software / Space Tech roles.",
+      "Expected B.E. CSE (AI & ML) graduation in 2029, with a focus on ML, software, and space technology roles.",
     ],
   },
 ] as const;
@@ -279,6 +279,32 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
 
 export const PROJECTS: ProjectItem[] = [
   {
+    id: "astra-shield-ai",
+    title: "ASTRA-SHIELD AI",
+    tagline: "Space situational awareness and satellite intelligence platform",
+    overview:
+      "An in-progress project exploring a real satellite-tracking foundation using public orbital data, SGP4 propagation, and Skyfield. The first milestone focuses on tracking the International Space Station before expanding toward broader space-situational-awareness features.",
+    technologies: ["Python", "CelesTrak", "SGP4", "Skyfield", "Orbital Mechanics"],
+    features: [
+      "Retrieve public ISS orbital elements from CelesTrak",
+      "Propagate satellite position from Two-Line Element data using SGP4",
+      "Build a reusable Python tracking workflow as the foundation for later visualization",
+    ],
+    status: "In Progress / Concept",
+    category: "AI & ML",
+    image: "",
+    imageAlt: "ASTRA-SHIELD AI satellite tracking project preview",
+    githubUrl: null,
+    liveDemoNote:
+      "Phase 1 is under development. A public repository and live demo will be added after the tracker is implemented and tested.",
+    architectureHighlights: [
+      "CelesTrak as the public source for orbital element data",
+      "SGP4 propagation for satellite position calculations",
+      "Skyfield for time-aware astronomy and satellite calculations",
+      "Future milestones may add anomaly screening and 3D visualization",
+    ],
+  },
+  {
     id: "ai-skill-gap-predictor",
     title: "AI Skill Gap Predictor",
     tagline: "Intelligent career-readiness & skill-matching backend",
@@ -294,7 +320,7 @@ export const PROJECTS: ProjectItem[] = [
     category: "Web & AI",
     image: "/images/projects/ai-skill-gap.jpg",
     imageAlt: "AI Skill Gap Predictor neural skill graph and radar visualization",
-    githubUrl: "https://github.com/dharunvignesh46-debug",
+    githubUrl: null,
     liveDemoNote:
       "Built as a local Python/FastAPI project. No public live deployment URL is hosted yet.",
     architectureHighlights: [
@@ -319,7 +345,7 @@ export const PROJECTS: ProjectItem[] = [
     category: "Web & AI",
     image: "/images/projects/weather-prediction.jpg",
     imageAlt: "Weather Prediction Application atmospheric telemetry globe visualization",
-    githubUrl: "https://github.com/dharunvignesh46-debug",
+    githubUrl: null,
     liveDemoNote:
       "Runs locally via Flask development server. Public live demo link is not deployed yet.",
     architectureHighlights: [
@@ -344,7 +370,7 @@ export const PROJECTS: ProjectItem[] = [
     category: "Data Science",
     image: "/images/projects/nifty50-prediction.jpg",
     imageAlt: "Nifty 50 Prediction quantitative candlestick and Random Forest tree visualization",
-    githubUrl: "https://github.com/dharunvignesh46-debug",
+    githubUrl: null,
     liveDemoNote:
       "Notebook-based ML experimentation project. No live web deployment URL.",
     architectureHighlights: [
@@ -369,7 +395,7 @@ export const PROJECTS: ProjectItem[] = [
     category: "AI & ML",
     image: "/images/projects/plant-growth.jpg",
     imageAlt: "Plant Growth Prediction bio-tech holographic seedling telemetry visualization",
-    githubUrl: "https://github.com/dharunvignesh46-debug",
+    githubUrl: null,
     liveDemoNote:
       "Local Python ML learning project. No hosted web demo URL yet.",
     architectureHighlights: [
@@ -394,7 +420,7 @@ export const PROJECTS: ProjectItem[] = [
     category: "Data Science",
     image: "/images/projects/titanic-survival.jpg",
     imageAlt: "Titanic Survival Prediction wireframe ship and decision boundary visualization",
-    githubUrl: "https://github.com/dharunvignesh46-debug",
+    githubUrl: null,
     liveDemoNote:
       "Jupyter Notebook & Python ML practice project. No hosted web demo URL.",
     architectureHighlights: [
@@ -426,7 +452,7 @@ export const PROJECTS: ProjectItem[] = [
     category: "Web & AI",
     image: "/images/projects/findit-ai.jpg",
     imageAlt: "FindIt AI multimodal vector embedding cluster visualization",
-    githubUrl: "https://github.com/dharunvignesh46-debug",
+    githubUrl: null,
     liveDemoNote:
       "Currently in active concept & architecture development. Live demo will be linked once deployed.",
     architectureHighlights: [

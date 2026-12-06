@@ -275,7 +275,7 @@ export function ContactSection() {
                     name="name"
                     type="text"
                     required
-                    placeholder="Alex Morgan"
+                    placeholder="Your name"
                     value={form.name}
                     onChange={(e) => {
                       setForm({ ...form, name: e.target.value });
@@ -415,7 +415,7 @@ export function ContactSection() {
 
               <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
                 <p className="text-xs text-slate-400">
-                  Validated client & server side via <code className="font-mono text-cyan-300">/api/contact</code>.
+                  Your details are validated before the message is sent.
                 </p>
                 <button
                   type="submit"

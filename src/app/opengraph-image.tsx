@@ -35,7 +35,7 @@ export default function OpenGraphImage() {
             fontWeight: 700,
           }}
         >
-          PORTFOLIO • CSE (AI & ML) • CLASS OF 2028
+          PORTFOLIO • CSE (AI & ML) • EXPECTED GRADUATION 2029
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>

@@ -220,7 +220,7 @@ export function HeroSection() {
               </div>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] text-emerald-300">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                Second Year • 2028
+                {PROFILE.education.currentYear} • Expected Graduation {PROFILE.education.expectedGraduation}
               </span>
             </div>
 

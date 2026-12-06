@@ -1,6 +1,6 @@
 # Dharun Vignesh P S — Personal Portfolio
 
-A futuristic dark-theme personal portfolio built for **Dharun Vignesh P S** — B.E. Computer Science and Engineering (AI & ML) student at Dr. Mahalingam College of Engineering and Technology (Class of 2028).
+A futuristic dark-theme personal portfolio built for **Dharun Vignesh P S** — B.E. Computer Science and Engineering (AI & ML) student at Dr. Mahalingam College of Engineering and Technology (Expected graduation: 2029).
 
 ## Tech Stack
 
@@ -11,14 +11,14 @@ A futuristic dark-theme personal portfolio built for **Dharun Vignesh P S** — 
 
 ## Project Structure
 
-- `src/data/portfolio.ts` — Centralized profile, education, GATE 2028 target, skills, projects, space ambitions, and learning tracks data
+- `src/data/portfolio.ts` — Centralized profile, education, GATE 2028 target, expected graduation 2029, skills, projects, space ambitions, and learning tracks data
 - `src/components/SpaceBackgroundCanvas.tsx` — Interactive Three.js / React Three Fiber starfield & orbital core (with `prefers-reduced-motion` support)
 - `src/components/Navbar.tsx` — Sticky accessible navigation bar + mobile drawer
 - `src/components/HeroSection.tsx` — Typing roles, CTA buttons, resume download handler, social links, and mission HUD
 - `src/components/AboutSection.tsx` — Personal narrative, 3 core dimensions, identity, and career goals
 - `src/components/EducationSection.tsx` — Academic timeline and GATE 2028 preparation target subjects
 - `src/components/SkillsSection.tsx` — Filterable skills distinguishing current skills from technologies being learned
-- `src/components/ProjectsSection.tsx` — 6 learning & development projects with custom visuals and architecture modal
+- `src/components/ProjectsSection.tsx` — 7 learning & development projects, including the in-progress ASTRA-SHIELD AI satellite tracker with custom visuals and architecture modal
 - `src/components/SpaceSection.tsx` — Space technology interests, long-term vision, and aspirational organization cards
 - `src/components/LearningJourneySection.tsx` — Keyboard-accessible tabbed roadmaps for Python & ML, Java & DSA, AI & LLM, and Space Tech
 - `src/components/ContactSection.tsx` — Clickable contact channels + client/server validated contact form
@@ -63,4 +63,12 @@ cp .env.example .env.local
 
 - **Resend:** Set `RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, and `CONTACT_TO_EMAIL=dharunvignesh46@gmail.com`.
 - **Webhook (e.g., Formspree):** Set `CONTACT_WEBHOOK_URL`.
-- **Local fallback:** When neither is configured, validated submissions are saved to `.data/contact-submissions.json` and the UI offers a direct `mailto:` option.
+- **Local development fallback:** When neither is configured, submissions can be recorded locally in `.data/contact-submissions.json`. In production, configure Resend or a webhook; otherwise the API asks visitors to email you directly rather than claiming delivery.
+
+
+## Portfolio accuracy notes
+
+- Expected B.E. graduation year: **2029**.
+- GATE target: **2028** (separate from the graduation year).
+- Project repository buttons remain disabled until each project has its own repository URL; the profile URL is not presented as an individual project repository.
+- Project cover art uses built-in CSS previews so the site does not depend on image files that were not included in the supplied source archive.

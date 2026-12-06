@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import {
@@ -10,6 +9,8 @@ import {
   FolderGit2,
   Info,
   Layers,
+  Orbit,
+  Sparkles,
   X,
 } from "lucide-react";
 import { PROJECTS, type ProjectItem } from "@/data/portfolio";
@@ -72,6 +73,12 @@ export function ProjectsSection() {
           {filteredProjects.map((project, index) => {
             const isInProgress = project.status === "In Progress / Concept";
             const isExperiment = project.status === "Learning & Experimentation";
+            const PreviewIcon =
+              project.category === "Data Science"
+                ? Orbit
+                : project.category === "AI & ML"
+                  ? Cpu
+                  : Sparkles;
 
             return (
               <motion.article
@@ -84,13 +91,22 @@ export function ProjectsSection() {
               >
                 {/* Project Cover Image */}
                 <div className="relative aspect-video w-full overflow-hidden border-b border-slate-700/50 bg-slate-950">
-                  <Image
-                    src={project.image}
-                    alt={project.imageAlt}
-                    fill
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-500 hover:scale-105"
-                  />
+                  <div
+                    role="img"
+                    aria-label={project.imageAlt}
+                    className="absolute inset-0 flex flex-col items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_20%_20%,rgba(99,102,241,0.28),transparent_45%),radial-gradient(ellipse_at_80%_80%,rgba(6,182,212,0.20),transparent_45%),linear-gradient(135deg,#0b1224,#111b35)]"
+                  >
+                    <div className="absolute inset-0 opacity-25 [background-image:linear-gradient(rgba(148,163,184,0.15)_1px,transparent_1px),linear-gradient(90deg,rgba(148,163,184,0.15)_1px,transparent_1px)] [background-size:28px_28px]" />
+                    <div className="relative flex h-16 w-16 items-center justify-center rounded-2xl border border-cyan-300/30 bg-slate-950/50 text-cyan-200 shadow-[0_0_45px_rgba(6,182,212,0.16)]">
+                      <PreviewIcon className="h-8 w-8" aria-hidden="true" />
+                    </div>
+                    <span className="relative mt-4 max-w-[85%] text-center font-mono text-[10px] font-semibold tracking-[0.24em] text-slate-300/80 uppercase">
+                      {project.title}
+                    </span>
+                    <span className="relative mt-1 font-mono text-[9px] tracking-widest text-cyan-300/70 uppercase">
+                      Project Preview
+                    </span>
+                  </div>
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080D19] via-transparent to-transparent opacity-80" />
                   <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
                     <span className="rounded-lg border border-slate-500/35 bg-[#080D19]/80 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-slate-200 uppercase backdrop-blur-md">
@@ -157,15 +173,22 @@ export function ProjectsSection() {
 
                   {/* Actions */}
                   <div className="mt-6 flex items-center gap-3 border-t border-slate-700/60 pt-4">
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-slate-600/70 bg-slate-900/75 px-3.5 py-2.5 text-xs font-semibold text-white transition-colors hover:border-indigo-400/70 hover:bg-indigo-500/15"
-                    >
-                      <GitHubIcon className="h-3.5 w-3.5" />
-                      <span>GitHub Profile</span>
-                    </a>
+                    {project.githubUrl ? (
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-slate-600/70 bg-slate-900/75 px-3.5 py-2.5 text-xs font-semibold text-white transition-colors hover:border-indigo-400/70 hover:bg-indigo-500/15"
+                      >
+                        <GitHubIcon className="h-3.5 w-3.5" />
+                        <span>View Repository</span>
+                      </a>
+                    ) : (
+                      <span className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-slate-700/70 bg-slate-900/45 px-3.5 py-2.5 text-center text-[11px] font-medium text-slate-400">
+                        <GitHubIcon className="h-3.5 w-3.5" />
+                        <span>Repository link pending</span>
+                      </span>
+                    )}
                     <button
                       type="button"
                       onClick={() => setSelectedProject(project)}
@@ -262,15 +285,22 @@ export function ProjectsSection() {
               >
                 Close
               </button>
-              <a
-                href={selectedProject.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-indigo-500 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-400"
-              >
-                <GitHubIcon className="h-3.5 w-3.5" />
-                <span>Visit GitHub Profile</span>
-              </a>
+              {selectedProject.githubUrl ? (
+                <a
+                  href={selectedProject.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-xl bg-indigo-500 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-400"
+                >
+                  <GitHubIcon className="h-3.5 w-3.5" />
+                  <span>View Repository</span>
+                </a>
+              ) : (
+                <span className="inline-flex items-center gap-2 rounded-xl border border-slate-700 px-4 py-2 text-xs font-medium text-slate-400">
+                  <GitHubIcon className="h-3.5 w-3.5" />
+                  <span>Repository link pending</span>
+                </span>
+              )}
             </div>
           </div>
         </div>
